@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puffin X</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 35px 10px;
+  color: #35c9ff;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+p {
+  color: #aaa;
+}
+
+.search {
+  margin: 35px 15px;
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 15px;
+  background: #08a9e8;
+  color: white;
+  font-size: 16px;
+}
+9
+#browser {
+  width: 100%;
+  height: 65vh;
+  border: 0;
+  background: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>🐧 Puffin X</header>
+<p>متصفحك السحابي الجديد</p>
+
+<div class="search">
+  <input id="url" placeholder="اكتب رابط الموقع">
+  <button onclick="openSite()">افتح</button>
+</div>
+
+<iframe id="browser"></iframe>
+
+<script>
+function openSite() {
+  let u = document.getElementById("url").value.trim();
+
+  if (!u) return;
+
+  if (!/^https?:\/\//i.test(u)) {
+    u = "https://" + u;
+  }
+
+  document.getElementById("browser").src = u;
+}
+</script>
+
+</body>
+</html>
